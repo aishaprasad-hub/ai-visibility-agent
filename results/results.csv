@@ -1,0 +1,4 @@
+# schema_version: 1
+run_id,asked_at,provider,model,question,question_type,brand_mentioned,position,sentiment,accuracy_issues,competitors_named,sources_cited
+2026-12-09-1916,2026-12-09T19:16:51+00:00,sample,hand-written-sample,Profound vs Scrunch — which is better for AI visibility?,branded,yes,1st,positive,founded in 2022 | founded in 2022 by Jane Smith | based in Austin | $100M Series D,Scrunch,https://example.com/sample-source
+2026-12-09-1916,2026-12-09T19:16:51+00:00,sample,hand-written-sample,What are the best AI visibility tools for B2B brands?,category,yes,2nd,positive,,Otterly.AI; Scrunch; Peec AI,https://example.com/sample-listicle

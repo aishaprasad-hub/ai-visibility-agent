@@ -1,0 +1,6 @@
+# Runtime
+openai>=1.50
+anthropic>=0.40
+PyYAML>=6.0
+# Tests
+pytest>=8.0

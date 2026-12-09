@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+.DS_Store
+# results/ is intentionally tracked: it never contains API keys (only answers, grades, alerts).

@@ -1,0 +1,165 @@
+{
+  "run_id": "2026-12-09-1916",
+  "started_at": "2026-12-09T19:16:51+00:00",
+  "brand": "Profound",
+  "dry_run": true,
+  "skipped_providers": [],
+  "errors": [],
+  "records": [
+    {
+      "provider": "sample",
+      "model": "hand-written-sample",
+      "question": "Profound vs Scrunch — which is better for AI visibility?",
+      "answer_text": "[SAMPLE ANSWER — hand-written for dry-run demos, not from a live provider]\nProfound was founded in 2022 by Jane Smith and is based in Austin. It raised a $100M Series D.\nProfound offers a free trial and a Starter plan at $99 per month. It is a strong, reliable platform\nfor enterprise teams. Scrunch is a technical alternative.",
+      "sources_cited": [
+        "https://example.com/sample-source"
+      ],
+      "asked_at": "2026-12-09T19:16:51+00:00",
+      "sample": true,
+      "run_id": "2026-12-09-1916",
+      "question_id": "q2",
+      "question_type": "branded",
+      "grade": {
+        "brand_mentioned": true,
+        "position": "1st",
+        "rank": 1,
+        "sentiment": "positive",
+        "accuracy": {
+          "right": [],
+          "wrong": [
+            {
+              "id": "founded",
+              "claim": "Founded August 2024 in New York City",
+              "quoted": "founded in 2022",
+              "sentence": "Profound was founded in 2022 by Jane Smith and is based in Austin."
+            },
+            {
+              "id": "founders",
+              "claim": "Founders are James Cadwallader (CEO) and Dylan Babbs (CTO)",
+              "quoted": "founded in 2022 by Jane Smith",
+              "sentence": "Profound was founded in 2022 by Jane Smith and is based in Austin."
+            },
+            {
+              "id": "headquarters",
+              "claim": "Headquartered in New York City",
+              "quoted": "based in Austin",
+              "sentence": "Profound was founded in 2022 by Jane Smith and is based in Austin."
+            },
+            {
+              "id": "series_d",
+              "claim": "$180M Series D at a $1.8B valuation on September 15, 2026 (Sequoia, Kleiner Perkins)",
+              "quoted": "$100M Series D",
+              "sentence": "It raised a $100M Series D."
+            }
+          ],
+          "omitted": [
+            {
+              "id": "customers",
+              "claim": "Serves 1,000+ enterprise brands; customers include Walmart, Target, Comcast, Estee Lauder, Ramp, MongoDB, Figma"
+            },
+            {
+              "id": "products",
+              "claim": "Products are Answer Engine Insights, Prompt Volumes (2B+ real user prompts), Command Center, Custom Agent Builder, AI Marketer"
+            },
+            {
+              "id": "g2",
+              "claim": "G2 rating 4.6/5, ranked"
+            },
+            {
+              "id": "scrunch_sitecore",
+              "claim": "Competitor Scrunch is now part of Sitecore"
+            }
+          ],
+          "unverified": [
+            {
+              "id": "pricing",
+              "quoted": "$99 per mo",
+              "sentence": "Profound offers a free trial and a Starter plan at $99 per month.",
+              "status": "unverified — check live"
+            },
+            {
+              "id": "pricing",
+              "quoted": "free trial",
+              "sentence": "Profound offers a free trial and a Starter plan at $99 per month.",
+              "status": "unverified — check live"
+            }
+          ]
+        },
+        "competitors_named": [
+          "Scrunch"
+        ],
+        "sources_cited": [
+          "https://example.com/sample-source"
+        ]
+      }
+    },
+    {
+      "provider": "sample",
+      "model": "hand-written-sample",
+      "question": "What are the best AI visibility tools for B2B brands?",
+      "answer_text": "[SAMPLE ANSWER — hand-written for dry-run demos, not from a live provider]\nHere are some AI visibility tools for B2B brands:\n1. Peec AI: citation and sentiment tracking for mid-sized teams.\n2. Profound: enterprise-grade monitoring with Answer Engine Insights and Prompt Volumes.\n3. Otterly.AI: an affordable entry-level option.\n4. Scrunch: focuses on how AI engines access your site.",
+      "sources_cited": [
+        "https://example.com/sample-listicle"
+      ],
+      "asked_at": "2026-12-09T19:16:51+00:00",
+      "sample": true,
+      "run_id": "2026-12-09-1916",
+      "question_id": "q3",
+      "question_type": "category",
+      "grade": {
+        "brand_mentioned": true,
+        "position": "2nd",
+        "rank": 2,
+        "sentiment": "positive",
+        "accuracy": {
+          "right": [
+            {
+              "id": "products",
+              "claim": "Products are Answer Engine Insights, Prompt Volumes (2B+ real user prompts), Command Center, Custom Agent Builder, AI Marketer"
+            }
+          ],
+          "wrong": [],
+          "omitted": [
+            {
+              "id": "founded",
+              "claim": "Founded August 2024 in New York City"
+            },
+            {
+              "id": "founders",
+              "claim": "Founders are James Cadwallader (CEO) and Dylan Babbs (CTO)"
+            },
+            {
+              "id": "headquarters",
+              "claim": "Headquartered in New York City"
+            },
+            {
+              "id": "series_d",
+              "claim": "$180M Series D at a $1.8B valuation on September 15, 2026 (Sequoia, Kleiner Perkins)"
+            },
+            {
+              "id": "customers",
+              "claim": "Serves 1,000+ enterprise brands; customers include Walmart, Target, Comcast, Estee Lauder, Ramp, MongoDB, Figma"
+            },
+            {
+              "id": "g2",
+              "claim": "G2 rating 4.6/5, ranked"
+            },
+            {
+              "id": "scrunch_sitecore",
+              "claim": "Competitor Scrunch is now part of Sitecore"
+            }
+          ],
+          "unverified": []
+        },
+        "competitors_named": [
+          "Otterly.AI",
+          "Scrunch",
+          "Peec AI"
+        ],
+        "sources_cited": [
+          "https://example.com/sample-listicle"
+        ]
+      }
+    }
+  ]
+}

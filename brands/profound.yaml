@@ -1,0 +1,97 @@
+# Fact sheet for the test brand. Public information only.
+# Each fact has a `source`. Facts marked `source_status: user-supplied` came from the
+# project brief and point at the company's own site; confirm them against a primary
+# source before relying on them for anything beyond this demo.
+#
+# Grading is rules-based: for each fact, `right` regexes mean "answer states it correctly",
+# `wrong` regexes mean "answer contradicts it". Patterns are matched against sentences
+# that mention the brand (plus the sentence right after).
+brand: Profound
+legal_name: Cooper Square Technologies, Inc.
+aliases: ["Profound", "tryprofound"]   # matched case-sensitively; "profound" the adjective is ignored
+
+facts:
+  - id: founded
+    claim: Founded August 2024 in New York City
+    source: https://www.tryprofound.com
+    source_status: user-supplied
+    right: ['(?i:founded|launched|started)[^.]{0,40}2024']
+    wrong: ['(?i:founded|launched|started|established)(?i: in| back in)? (?i:(?:january|february|march|april|may|june|july|august|september|october|november|december) )?(?!2024)(?:19|20)\d{2}']
+
+  - id: founders
+    claim: Founders are James Cadwallader (CEO) and Dylan Babbs (CTO)
+    source: https://www.tryprofound.com
+    source_status: user-supplied
+    right: ['Cadwallader', 'Babbs']
+    wrong: ['(?i:founded|co-founded|started|created)(?: in \d{4})? by (?!James Cadwallader|Dylan Babbs|its founders)[A-Z]\w+ [A-Z]\w+']
+
+  - id: headquarters
+    claim: Headquartered in New York City
+    source: https://www.tryprofound.com
+    source_status: user-supplied
+    right: ['New York|NYC']
+    wrong: ['(?i:headquartered|based|located) in (?!New York|NYC|NY\b)[A-Z]\w+(?: [A-Z]\w+)?']
+
+  - id: series_d
+    claim: $180M Series D at a $1.8B valuation on September 15, 2026 (Sequoia, Kleiner Perkins)
+    source: https://siliconangle.com/2026/09/15/profound-raises-180m-to-boost-brands-visibility-in-ai-services/
+    right: ['\$180\s?(?:M|million)', 'Series D']
+    wrong: ['Series D[^.]{0,60}?\$(?!180\b)\d+(?:\.\d+)?\s?(?:M|B|million|billion)', '\$(?!180\b)\d+(?:\.\d+)?\s?(?:M|million)[^.]{0,30}Series D']
+
+  - id: customers
+    claim: Serves 1,000+ enterprise brands; customers include Walmart, Target, Comcast, Estee Lauder, Ramp, MongoDB, Figma
+    source: https://www.tryprofound.com
+    source_status: user-supplied
+    right: ['Walmart|Target|Comcast|Est[eé]e Lauder|Ramp|MongoDB|Figma', '1,?000\+']
+    wrong: []
+
+  - id: products
+    claim: Products are Answer Engine Insights, Prompt Volumes (2B+ real user prompts), Command Center, Custom Agent Builder, AI Marketer
+    source: https://www.tryprofound.com
+    source_status: user-supplied
+    right: ['Answer Engine Insights|Prompt Volumes|Command Center|Agent Builder|AI Marketer']
+    wrong: []
+
+  - id: g2
+    claim: G2 rating 4.6/5, ranked #1 in AEO
+    source: https://www.g2.com/compare/otterly-ai-vs-profound
+    source_status: user-supplied
+    right: ['G2']
+    wrong: ['G2[^.]{0,40}?(?<![\d.])(?!4\.6)\d\.\d']
+
+  - id: scrunch_sitecore
+    claim: Competitor Scrunch is now part of Sitecore
+    source: https://blog.hubspot.com/marketing/profound-vs-scrunch
+    source_status: user-supplied
+    right: ['Scrunch[^.]*Sitecore']
+    wrong: ['Scrunch[^.]{0,40}(?i:acquired by) (?!Sitecore)[A-Z]\w+']
+
+# Pricing is intentionally NOT hardcoded: third-party pages disagree on whether
+# Starter/Growth plans and a free trial exist. Any pricing claim is reported as
+# "unverified — check live" rather than right or wrong.
+pricing:
+  note: verify live at tryprofound.com/pricing
+  patterns:
+    - '\$\d[\d,]*(?:\.\d+)?\s?(?:/|per|a)\s?(?:mo|month|year|yr|seat|user)'
+    - '(?i:free trial|free plan|free tier|starter plan|growth plan|per month|/month|pricing)'
+
+# Competitors to watch. Each is sourced from a public page.
+competitors:
+  - name: Scrunch
+    aliases: ["Scrunch AI", "Scrunch"]
+    source: https://blog.hubspot.com/marketing/profound-vs-scrunch
+  - name: Peec AI
+    aliases: ["Peec AI", "Peec"]
+    source: https://blog.hubspot.com/marketing/profound-vs-peec
+  - name: Otterly.AI
+    aliases: ["Otterly.AI", "Otterly"]
+    source: https://www.g2.com/compare/otterly-ai-vs-profound
+  - name: AthenaHQ
+    aliases: ["AthenaHQ", "Athena HQ", "Athena"]
+    source: https://blog.hubspot.com/marketing/profound-vs-athenahq
+  - name: Goodie AI
+    aliases: ["Goodie AI", "Goodie"]
+    source: https://marketerhire.com/blog/best-answer-engine-optimization-platforms-2026
+  - name: Bluefish AI
+    aliases: ["Bluefish AI", "Bluefish"]
+    source: https://marketerhire.com/blog/best-answer-engine-optimization-platforms-2026

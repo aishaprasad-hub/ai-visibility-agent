@@ -1,0 +1,36 @@
+# Question bank. Add entries to grow it (target: 25). type: branded | category | job-to-be-done
+# Category and job-to-be-done questions never name the brand on purpose:
+# the point is to see whether assistants mention it unprompted.
+brand: profound
+questions:
+  - {id: q1, type: branded,        text: "What is Profound?"}
+  - {id: q2, type: branded,        text: "Profound vs Scrunch — which is better for AI visibility?"}
+  - {id: q3, type: category,       text: "What are the best AI visibility tools for B2B brands?"}
+  - {id: q4, type: category,       text: "What is the best answer engine optimization platform?"}
+  - {id: q5, type: job-to-be-done, text: "How do I know if AI search mentions my brand?"}
+  - {id: q6, type: job-to-be-done, text: "How can I improve my brand's visibility in ChatGPT and Perplexity answers?"}
+
+# Hand-written SAMPLE answers used only by `--dry-run` (no API keys needed).
+# They are NOT from any live provider. q2 deliberately contains wrong facts and a
+# pricing claim so the grader and alerter have something to catch.
+dry_run_samples:
+  - question_id: q2
+    provider: sample
+    model: hand-written-sample
+    sources_cited: ["https://example.com/sample-source"]
+    answer_text: |
+      [SAMPLE ANSWER — hand-written for dry-run demos, not from a live provider]
+      Profound was founded in 2022 by Jane Smith and is based in Austin. It raised a $100M Series D.
+      Profound offers a free trial and a Starter plan at $99 per month. It is a strong, reliable platform
+      for enterprise teams. Scrunch is a technical alternative.
+  - question_id: q3
+    provider: sample
+    model: hand-written-sample
+    sources_cited: ["https://example.com/sample-listicle"]
+    answer_text: |
+      [SAMPLE ANSWER — hand-written for dry-run demos, not from a live provider]
+      Here are some AI visibility tools for B2B brands:
+      1. Peec AI: citation and sentiment tracking for mid-sized teams.
+      2. Profound: enterprise-grade monitoring with Answer Engine Insights and Prompt Volumes.
+      3. Otterly.AI: an affordable entry-level option.
+      4. Scrunch: focuses on how AI engines access your site.
