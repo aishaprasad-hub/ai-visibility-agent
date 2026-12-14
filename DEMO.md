@@ -17,6 +17,6 @@ Say while it runs: "Dry-run mode uses two hand-written, clearly labeled sample a
 python -m visibility report
 cat results/$(ls results | grep 20 | tail -1)/alerts.md
 ```
-Say: "Each run is compared to the previous one per question and provider. Alerts fire on lost mentions, position drops of 2+ or leaving the top 3, new competitors, wrong facts, and sentiment flips. Optional Slack webhook."
+Say: "Each run is compared to the previous one per question and provider. Alerts fire on lost mentions, position drops of 2+ or leaving the top 3, new competitors, wrong facts, and sentiment flips."
 
 **1:40 — Close:** "Daily GitHub Action commits results, the CSV is versioned for trend analysis, and 28 tests cover the grader, alert rules, and config. Next: 25 questions and a 4th provider."

@@ -1,9 +1,6 @@
-"""Diffs the latest run against the baseline and emits alerts. Pure logic + optional Slack POST."""
+"""Diffs the latest run against the baseline and emits alerts. Pure logic plus console/markdown output."""
 from __future__ import annotations
 
-import json
-import os
-import urllib.request
 from pathlib import Path
 
 DROP_PLACES = 2
@@ -73,17 +70,3 @@ def write_alerts(alerts: list[dict], run: dict, baseline: dict | None, root: Pat
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(format_markdown(alerts, run, baseline))
     return path
-
-
-def notify_slack(alerts: list[dict]) -> None:
-    """POST one line per alert if SLACK_WEBHOOK_URL is set; otherwise do nothing."""
-    url = os.environ.get("SLACK_WEBHOOK_URL", "").strip()
-    if not url:
-        return
-    for a in alerts:
-        req = urllib.request.Request(url, data=json.dumps({"text": one_line(a)}).encode(),
-                                     headers={"Content-Type": "application/json"}, method="POST")
-        try:
-            urllib.request.urlopen(req, timeout=15).close()
-        except Exception as exc:  # noqa: BLE001 - alert delivery must never crash a run
-            print(f"WARNING: Slack post failed: {exc}")

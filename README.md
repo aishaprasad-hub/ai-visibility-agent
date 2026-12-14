@@ -10,7 +10,7 @@ pip install -r requirements.txt
 cp .env.example .env    # add any API keys you have; providers without a key are skipped with a warning
 ```
 
-Keys: OpenAI and Anthropic (Perplexity support is written but disabled for now; links in [.env.example](.env.example)). `SLACK_WEBHOOK_URL` is optional.
+Keys: OpenAI and Anthropic (Perplexity support is written but disabled for now; links in [.env.example](.env.example)).
 
 ## Run
 
@@ -52,9 +52,9 @@ This is real output from `--dry-run`, which uses two hand-written sample answers
 
 ## How it works
 
-`providers.py` (fresh single-turn request per question, 60s timeout, one retry, missing key = skip) → `grader.py` (pure functions) → `store.py` (JSON + CSV + baseline) → `alerter.py` (diff vs baseline; optional Slack) → `scorecard.py`. Brand facts live in [brands/profound.yaml](brands/profound.yaml) with a source URL per fact. Pricing is deliberately not hardcoded: any pricing claim is flagged "unverified — check live".
+`providers.py` (fresh single-turn request per question, 60s timeout, one retry, missing key = skip) → `grader.py` (pure functions) → `store.py` (JSON + CSV + baseline) → `alerter.py` (diff vs baseline) → `scorecard.py`. Brand facts live in [brands/profound.yaml](brands/profound.yaml) with a source URL per fact. Pricing is deliberately not hardcoded: any pricing claim is flagged "unverified — check live".
 
-A GitHub Actions workflow ([daily-run.yml](.github/workflows/daily-run.yml)) runs daily at 6 AM ET and commits results back. Add repo secrets `OPENAI_API_KEY` and `ANTHROPIC_API_KEY` (and optionally `SLACK_WEBHOOK_URL`); missing ones produce a warning, not a failure.
+A GitHub Actions workflow ([daily-run.yml](.github/workflows/daily-run.yml)) runs daily at 6 AM ET and commits results back. Add repo secrets `OPENAI_API_KEY` and `ANTHROPIC_API_KEY`; missing ones produce a warning, not a failure.
 
 ## Known limitations
 

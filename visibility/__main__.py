@@ -75,21 +75,19 @@ def cmd_run(args) -> int:
     baseline = store.load_baseline()
     store.write_run(run)
     store.append_csv(records)
-    emit_outputs(run, baseline, brand, notify=True)
+    emit_outputs(run, baseline, brand)
     if not store.save_baseline(run):
         print("Baseline kept: a dry run never replaces a live baseline.")
     return 0
 
 
-def emit_outputs(run: dict, baseline: dict | None, brand: dict, notify: bool) -> None:
+def emit_outputs(run: dict, baseline: dict | None, brand: dict) -> None:
     alerts = alerter.evaluate(run, baseline)
     apath = alerter.write_alerts(alerts, run, baseline, config.ROOT)
     spath = scorecard.write(run, brand, config.ROOT)
     print(f"\n{len(alerts)} alert(s):" if alerts else "\nNo alerts.")
     for a in alerts:
         print("  " + alerter.one_line(a))
-    if notify:
-        alerter.notify_slack(alerts)
     print(f"\nAlerts:    {apath.relative_to(config.ROOT)}\nScorecard: {spath.relative_to(config.ROOT)}\n")
     print(spath.read_text())
 
@@ -101,7 +99,7 @@ def cmd_report(args) -> int:
         warn("no stored runs found; run `python -m visibility run` first.")
         return 0
     print(f"Regenerating from stored run {latest['run_id']} (no providers queried).")
-    emit_outputs(latest, previous, brand, notify=False)
+    emit_outputs(latest, previous, brand)
     return 0
 
 

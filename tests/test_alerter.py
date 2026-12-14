@@ -53,8 +53,3 @@ def test_sentiment_flip():
 
 def test_unmatched_question_provider_pairs_are_ignored():
     assert alerter.evaluate(run(rec(False, "not-shown", None, provider="anthropic")), run(rec())) == []
-
-
-def test_slack_skipped_silently_without_env(monkeypatch):
-    monkeypatch.delenv("SLACK_WEBHOOK_URL", raising=False)
-    alerter.notify_slack([{"type": "x", "provider": "p", "question": "q", "before": 1, "after": 2}])

@@ -1,6 +1,6 @@
 {
-  "run_id": "2026-12-13-2333",
-  "started_at": "2026-12-13T23:33:04+00:00",
+  "run_id": "2026-12-14-0049",
+  "started_at": "2026-12-14T00:49:32+00:00",
   "brand": "Profound",
   "dry_run": true,
   "skipped_providers": [],
@@ -14,9 +14,9 @@
       "sources_cited": [
         "https://example.com/sample-source"
       ],
-      "asked_at": "2026-12-13T23:33:04+00:00",
+      "asked_at": "2026-12-14T00:49:32+00:00",
       "sample": true,
-      "run_id": "2026-12-13-2333",
+      "run_id": "2026-12-14-0049",
       "question_id": "q2",
       "question_type": "branded",
       "grade": {
@@ -101,9 +101,9 @@
       "sources_cited": [
         "https://example.com/sample-listicle"
       ],
-      "asked_at": "2026-12-13T23:33:04+00:00",
+      "asked_at": "2026-12-14T00:49:32+00:00",
       "sample": true,
-      "run_id": "2026-12-13-2333",
+      "run_id": "2026-12-14-0049",
       "question_id": "q3",
       "question_type": "category",
       "grade": {
@@ -162,5 +162,5 @@
       }
     }
   ],
-  "path": "results/2026-12-13/run-2333.json"
+  "path": "results/2026-12-14/run-0049.json"
 }
