@@ -110,7 +110,7 @@ def main(argv=None) -> int:
     sub = p.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("run", help="ask questions, grade, store, alert, scorecard")
     r.add_argument("--brand", default="profound")
-    r.add_argument("--providers", help="comma-separated subset: openai,anthropic,perplexity")
+    r.add_argument("--providers", help="comma-separated subset: openai,anthropic")
     r.add_argument("--dry-run", action="store_true", help="use hand-written sample answers; no API calls")
     r.set_defaults(fn=cmd_run)
     rp = sub.add_parser("report", help="regenerate scorecard and alerts from stored results")

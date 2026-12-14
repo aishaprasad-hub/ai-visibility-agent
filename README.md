@@ -1,6 +1,6 @@
 # AI Visibility Alert Agent
 
-When buyers ask ChatGPT, Claude, or Perplexity "what's the best tool for X?", the answer shapes who gets shortlisted, and brands rarely know what those answers say. This agent asks a fixed bank of buyer questions through the official provider APIs, grades each answer with a deterministic rules-based grader (is the brand mentioned, where does it rank, what's the sentiment, which competitors appear, does any stated fact contradict a sourced fact sheet), stores every run over time, and alerts when something changes: the brand drops out of an answer, slips down the ranking, a new competitor shows up, or an answer states a wrong fact. The grader is plain, unit-tested Python rather than an LLM judge, so results are reproducible and comparable day to day. The demo brand is Profound; all data is public.
+When buyers ask ChatGPT or Claude "what's the best tool for X?", the answer shapes who gets shortlisted, and brands rarely know what those answers say. This agent asks a fixed bank of buyer questions through the official provider APIs, grades each answer with a deterministic rules-based grader (is the brand mentioned, where does it rank, what's the sentiment, which competitors appear, does any stated fact contradict a sourced fact sheet), stores every run over time, and alerts when something changes: the brand drops out of an answer, slips down the ranking, a new competitor shows up, or an answer states a wrong fact. The grader is plain, unit-tested Python rather than an LLM judge, so results are reproducible and comparable day to day. The demo brand is Profound; all data is public.
 
 ## Setup
 
@@ -10,21 +10,21 @@ pip install -r requirements.txt
 cp .env.example .env    # add any API keys you have; providers without a key are skipped with a warning
 ```
 
-Keys: OpenAI, Anthropic, Perplexity (links in [.env.example](.env.example)). `SLACK_WEBHOOK_URL` is optional.
+Keys: OpenAI and Anthropic (Perplexity support is written but disabled for now; links in [.env.example](.env.example)). `SLACK_WEBHOOK_URL` is optional.
 
 ## Run
 
 ```bash
 python -m visibility run --brand profound --dry-run            # no keys needed: hand-written SAMPLE answers
 python -m visibility run --brand profound                      # all providers with keys
-python -m visibility run --brand profound --providers openai,anthropic
+python -m visibility run --brand profound --providers openai,anthropic   # (the default for now)
 python -m visibility report                                    # rebuild scorecard + alerts from stored results
 pytest                                                         # 28 tests, no network
 ```
 
 Output goes to `results/<date>/` (`run-HHMM.json`, `alerts.md`, `scorecard.md`), plus an append-only `results/results.csv` (schema version in its first line) and `results/baseline.json` (the most recent completed run, which the next run is compared against).
 
-**Cost:** a full run is 6 questions x 3 providers = 18 API calls, roughly $0.10 to $0.50 in total (my estimate; check current provider pricing). Use `--providers` to run a subset.
+**Cost:** a full run is 6 questions x 2 providers = 12 API calls, roughly $0.05 to $0.30 in total (my estimate; check current provider pricing). Use `--providers` to run a subset.
 
 ## What the scorecard looks like
 
@@ -54,7 +54,7 @@ This is real output from `--dry-run`, which uses two hand-written sample answers
 
 `providers.py` (fresh single-turn request per question, 60s timeout, one retry, missing key = skip) → `grader.py` (pure functions) → `store.py` (JSON + CSV + baseline) → `alerter.py` (diff vs baseline; optional Slack) → `scorecard.py`. Brand facts live in [brands/profound.yaml](brands/profound.yaml) with a source URL per fact. Pricing is deliberately not hardcoded: any pricing claim is flagged "unverified — check live".
 
-A GitHub Actions workflow ([daily-run.yml](.github/workflows/daily-run.yml)) runs daily at 6 AM ET and commits results back. Add repo secrets `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `PERPLEXITY_API_KEY` (and optionally `SLACK_WEBHOOK_URL`); missing ones produce a warning, not a failure.
+A GitHub Actions workflow ([daily-run.yml](.github/workflows/daily-run.yml)) runs daily at 6 AM ET and commits results back. Add repo secrets `OPENAI_API_KEY` and `ANTHROPIC_API_KEY` (and optionally `SLACK_WEBHOOK_URL`); missing ones produce a warning, not a failure.
 
 ## Known limitations
 
@@ -64,5 +64,5 @@ A GitHub Actions workflow ([daily-run.yml](.github/workflows/daily-run.yml)) run
 ## Roadmap
 
 - Grow the question bank from 6 to 25 questions
-- Add a 4th provider (e.g. Gemini)
+- Enable Perplexity (code is written, commented out) and add a 4th provider (e.g. Gemini)
 - Scheduled runs with trend charts over `results.csv`

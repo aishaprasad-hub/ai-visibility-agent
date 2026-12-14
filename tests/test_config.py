@@ -6,7 +6,7 @@ from visibility import config
 def test_missing_key_is_skipped_not_fatal():
     available, skipped = config.resolve_providers(None, env={"OPENAI_API_KEY": "sk-test"})
     assert list(available) == ["openai"]
-    assert {s["provider"] for s in skipped} == {"anthropic", "perplexity"}
+    assert {s["provider"] for s in skipped} == {"anthropic"}
     assert "ANTHROPIC_API_KEY" in next(s for s in skipped if s["provider"] == "anthropic")["reason"]
 
 
@@ -18,6 +18,11 @@ def test_all_keys_missing():
 def test_blank_key_counts_as_missing():
     available, _ = config.resolve_providers(["openai"], env={"OPENAI_API_KEY": "  "})
     assert available == {}
+
+
+def test_perplexity_is_disabled_for_now():
+    with pytest.raises(config.ConfigError):
+        config.resolve_providers(["perplexity"], env={"PERPLEXITY_API_KEY": "x"})
 
 
 def test_unknown_provider_rejected():

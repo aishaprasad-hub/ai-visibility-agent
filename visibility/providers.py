@@ -83,25 +83,31 @@ def ask_anthropic(question: str, api_key: str) -> dict:
             "answer_text": text, "sources_cited": [], "asked_at": _now()}
 
 
-def ask_perplexity(question: str, api_key: str) -> dict:
-    model = os.environ.get("PERPLEXITY_MODEL", "sonar")
-    body = json.dumps({"model": model, "messages": [{"role": "user", "content": question}]}).encode()
-    req = urllib.request.Request(
-        "https://api.perplexity.ai/chat/completions", data=body, method="POST",
-        headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
-    )
+# --- Perplexity: disabled for now. Uncomment this function, the PROVIDERS entry below,
+# --- and the entry in config.PROVIDER_ENV to enable it.
+# def ask_perplexity(question: str, api_key: str) -> dict:
+#     model = os.environ.get("PERPLEXITY_MODEL", "sonar")
+#     body = json.dumps({"model": model, "messages": [{"role": "user", "content": question}]}).encode()
+#     req = urllib.request.Request(
+#         "https://api.perplexity.ai/chat/completions", data=body, method="POST",
+#         headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
+#     )
+#
+#     def call():
+#         with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
+#             return json.load(r)
+#
+#     data = _with_retry(call)
+#     sources = list(data.get("citations") or [])
+#     if not sources:
+#         sources = [s["url"] for s in data.get("search_results") or [] if s.get("url")]
+#     return {"provider": "perplexity", "model": data.get("model", model), "question": question,
+#             "answer_text": data["choices"][0]["message"]["content"],
+#             "sources_cited": sources, "asked_at": _now()}
 
-    def call():
-        with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
-            return json.load(r)
 
-    data = _with_retry(call)
-    sources = list(data.get("citations") or [])
-    if not sources:
-        sources = [s["url"] for s in data.get("search_results") or [] if s.get("url")]
-    return {"provider": "perplexity", "model": data.get("model", model), "question": question,
-            "answer_text": data["choices"][0]["message"]["content"],
-            "sources_cited": sources, "asked_at": _now()}
-
-
-PROVIDERS = {"openai": ask_openai, "anthropic": ask_anthropic, "perplexity": ask_perplexity}
+PROVIDERS = {
+    "openai": ask_openai,
+    "anthropic": ask_anthropic,
+    # "perplexity": ask_perplexity,
+}

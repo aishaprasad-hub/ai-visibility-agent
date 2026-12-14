@@ -11,7 +11,7 @@ QUESTION_TYPES = {"branded", "category", "job-to-be-done"}
 PROVIDER_ENV = {
     "openai": "OPENAI_API_KEY",
     "anthropic": "ANTHROPIC_API_KEY",
-    "perplexity": "PERPLEXITY_API_KEY",
+    # "perplexity": "PERPLEXITY_API_KEY",  # disabled for now: uncomment (and in providers.py) to enable
 }
 
 

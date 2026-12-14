@@ -8,7 +8,7 @@ Setup once: `source .venv/bin/activate`. No API keys needed for this demo.
 ```bash
 python -m visibility run --brand profound --dry-run
 ```
-Say while it runs: "Dry-run mode uses two hand-written, clearly labeled sample answers, so there's no API spend. With keys, the same command asks ChatGPT, Claude, and Perplexity. Grading is deterministic Python, not an LLM judge, so results are reproducible."
+Say while it runs: "Dry-run mode uses two hand-written, clearly labeled sample answers, so there's no API spend. With keys, the same command asks ChatGPT and Claude. Grading is deterministic Python, not an LLM judge, so results are reproducible."
 
 **0:45 — Read the scorecard (point at the output):** mention rate, average position, the competitors seen, and the accuracy issues: "It caught that the sample answer says founded in 2022 and a $100M Series D. The fact sheet says August 2024 and $180M, each with a source URL. Pricing claims are flagged 'unverified — check live', never graded right or wrong, because public pages disagree."
 
